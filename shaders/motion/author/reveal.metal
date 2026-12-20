@@ -1,0 +1,21 @@
+// Lacquered iris leaves with turned brass edges and a moving glint.
+float2 hub=z+float2(0.,unitBox.y*.068);
+float radius=length(hub);
+float aperture=84.+enter*355.+110.*u+leave*length(unitBox)*.53;
+float theta=atan2(hub.y,hub.x)+polarity*(.57*enter+.5*u);
+float angle=theta/tau*12.+.00091*(radius-aperture);
+float sector=fract(angle);
+float boundary=radius-aperture-18.*cos((sector-.5)*3.1);
+float3 brass=mix(float3(.71,.34,.079),float3(1.,.91,.65),.5+.5*sin(theta*3.-u*5.));
+float groove=.65+.35*sin(radius*1.21);
+float spec=pow(abs(sin(theta*1.5+radius*.0023-1.6*u)),8.);
+float3 leaf=float3(.018,.02,.023)+float3(.104,.12,.143)*sector+brass*(.2*spec+.022*groove);
+leaf*=smoothstep(0.,.14,sector)*.72+.28;
+leaf+=brass*(.66*exp(-abs(sector-.96)*117.)+.86*exp(-abs(boundary-6.)*.29));
+leaf+=brass*.4*(step(.92,fract(theta*75./tau))*aa(abs(boundary-65.)-12.));
+leaf+=.44*brass*aa(abs(boundary-91.)-1.);
+leaf=mix(leaf,c,.16);
+c=mix(c,leaf,aa(-boundary));
+c+=brass*.63*exp(-abs(boundary)*.056);
+c+=.35*brass*exp(-abs(hub.y-aperture*.37)*.025)*pow(max(0.,cos(theta-1.)),20.);
+anchor.y=.34*unitBox.y;

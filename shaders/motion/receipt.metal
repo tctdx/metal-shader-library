@@ -1,0 +1,20 @@
+// Print the cost of the task, line by line, then tear back to the speaker.
+float sheet=win(begin,finish,t);
+float total=smoothstep(result-.32,result+.07,t);
+float2 paperPos=p-float2(540,949);
+float wobble=.034*sin(3*t)+.06*(1-total);
+float2 q=float2x2(cos(wobble),sin(wobble),-sin(wobble),cos(wobble))*paperPos;
+float base=470+75*total;
+float feed=smoothstep(begin,begin+.42,t);
+float tooth=10*abs(fract(q.x/30.f)-.5f)*2;
+float edge=max(abs(q.x)-397,max(-q.y-520+tooth,q.y+520-(base+520)*feed+tooth));
+c=mix(c,ink,.45*sheet);
+float3 ivory=float3(.995,.967,.872);
+float fiber=hash(floor(q))*.028+hash(float2(0,floor(q.y)))*.012;
+c=mix(c,ink,aa(edge-19)*.22*sheet);
+c=mix(c,ivory-fiber,aa(edge)*sheet);
+float line=aa(min(abs(q.y+281),abs(q.y-93))-1.4)*step(.45,fract(q.x/21))*aa(abs(q.x)-326);
+float code=aa(abs(q.y-373)-53)*step(.45,hash(float2(floor(q.x/5),23)))*aa(abs(q.x)-300);
+c=mix(c,ink,max(line,code)*sheet*smoothstep(.86,1.f,feed));
+float2 original=p;
+p=q+float2(540,949);

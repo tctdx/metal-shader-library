@@ -1,0 +1,11 @@
+float3 baseInk=c;
+float2 unitBox=1080.*size/min(size.x,size.y);
+float2 z=(uv-.5)*unitBox;
+float opacityBeat=smoothstep(0.,.085,u)*(1.-smoothstep(.85,1.,u));
+float enter=easeOut(u*2.7),leave=smoothstep(.72,1.,u);
+float drift=(u-.5)*2.;
+float polarity=cutIndex==1.?-1.:1.;
+float3 accent=cutIndex==0.?float3(1.,.32,.095):(cutIndex==1.?float3(.37,1.,.91):float3(1.,.805,.52));
+float3 night=float3(.012,.026,.057);
+float2 anchor=float2(0.,unitBox.y*.265);
+float slant=0.;

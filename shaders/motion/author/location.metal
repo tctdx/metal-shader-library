@@ -1,0 +1,25 @@
+// An abstract relief survey. The route is graphic, never geographic metadata.
+float2 chart=turn(z-float2(0.,unitBox.y*.098),-.13*polarity);
+float2 at=chart+float2(96.*drift,12.);
+float relief=fbm(at*.0028+float2(3.2,1.9))+.07*sin(at.y*.008+at.x*.003);
+float level=fract(18.*relief);
+float contour=1.-smoothstep(.012,.074,abs(level-.5));
+float2 mesh=abs(fract(at/108.)-.5);
+float crossTick=step(.49,max(mesh.x,mesh.y))*step(.418,min(mesh.x,mesh.y));
+float3 sea=float3(.012,.097,.153),sonar=float3(.23,.99,.96);
+float bed=smoothstep(-460.,-30.,chart.y);
+float3 map=sea*(.4+relief)+sonar*(.18*contour+.64*crossTick+.063*step(.49,max(mesh.x,mesh.y)));
+c=mix(c,map,.16+bed*.71);
+float dest=mix(-375.,355.,smoothstep(.06,.77,u));
+float ay=-85.*sin(at.x*.008)-at.x*.15+12.*sin(at.x*.031);
+float by=-85.*sin(dest*.008)-dest*.15+12.*sin(dest*.031);
+float trace=abs(at.y-ay);
+float len=step(-375.,at.x)*step(at.x,dest);
+float2 cursor=at-float2(dest,by);
+float ping=fract(u*3.);
+float3 gold=float3(1.,.616,.163);
+c+=gold*(exp(-trace*.082)*.6+aa(trace-2.7))*len;
+c+=sonar*.73*aa(trace-1.7)*step(.5,fract(at.x*.053))*(1.-len);
+c+=gold*(disc(cursor,10.)+ringMask(cursor,20.,2.2)+ringMask(cursor,28.+168.*ping,2.)*(1.-ping)+.41*exp(-length(cursor)*.013));
+c+=sonar*.42*(aa(abs(cursor.y)-.8)+aa(abs(cursor.x)-.8));
+anchor.y=.282*unitBox.y;
